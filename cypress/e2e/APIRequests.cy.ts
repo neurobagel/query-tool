@@ -345,7 +345,7 @@ describe('Failed API attribute responses', () => {
 
 // We need to do this separately for the pipeline versions as it requires selecting a pipeline (name)
 describe('Failed API attribute responses continued', () => {
-  it('Shows error toast for failed Pipeline version options', () => {
+  beforeEach(() => {
     cy.intercept(
       {
         method: 'GET',
@@ -381,6 +381,13 @@ describe('Failed API attribute responses continued', () => {
       },
       failedPipelineVersionOptions
     ).as('getPipelineVersionsOptions');
+    cy.intercept(
+      {
+        method: 'GET',
+        url: '/imaging-modalities',
+      },
+      imagingModalityOptions
+    ).as('getImagingModalityOptions');
     cy.visit('/');
     cy.wait([
       '@getNodes',
@@ -389,6 +396,8 @@ describe('Failed API attribute responses continued', () => {
       '@getPipelineOptions',
       '@getPipelineVersionsOptions',
     ]);
+  });
+  it('Shows error toast for failed Pipeline version options', () => {
     cy.get('[data-cy="close-auth-dialog-button"]').click();
     cy.get('.notistack-SnackbarContainer')
       .find('.notistack-MuiContent-error')
@@ -443,6 +452,13 @@ describe('Successful API query requests', () => {
       },
       pipelineVersionOptions
     ).as('getPipelineVersionsOptions');
+    cy.intercept(
+      {
+        method: 'GET',
+        url: '/imaging-modalities',
+      },
+      imagingModalityOptions
+    ).as('getImagingModalityOptions');
     cy.visit('/');
     cy.wait([
       '@getNodes',
@@ -488,7 +504,7 @@ describe('Successful API query requests', () => {
 
 // Bad things that should no longer happen
 describe('Regression Tests', () => {
-  it('App can start if attributes have null values and filters out bad attributes', () => {
+  beforeEach(() => {
     cy.intercept(
       {
         method: 'GET',
@@ -496,15 +512,13 @@ describe('Regression Tests', () => {
       },
       nodeOptions
     ).as('getNodes');
-
     cy.intercept(
       {
         method: 'GET',
         url: '/diagnoses',
       },
-      badDiagnosisOptions
+      diagnosisOptions
     ).as('getDiagnosisOptions');
-
     cy.intercept(
       {
         method: 'GET',
@@ -512,7 +526,13 @@ describe('Regression Tests', () => {
       },
       assessmentToolOptions
     ).as('getAssessmentToolOptions');
-
+    cy.intercept(
+      {
+        method: 'GET',
+        url: '/imaging-modalities',
+      },
+      imagingModalityOptions
+    ).as('getImagingModalityOptions');
     cy.intercept(
       {
         method: 'GET',
@@ -520,6 +540,23 @@ describe('Regression Tests', () => {
       },
       pipelineOptions
     ).as('getPipelineOptions');
+    cy.intercept(
+      {
+        method: 'GET',
+        url: 'pipelines/np:fmriprep/versions',
+      },
+      pipelineVersionOptions
+    ).as('getPipelineVersionsOptions');
+  });
+
+  it('App can start if attributes have null values and filters out bad attributes', () => {
+    cy.intercept(
+      {
+        method: 'GET',
+        url: '/diagnoses',
+      },
+      badDiagnosisOptions
+    ).as('getDiagnosisOptions');
 
     cy.visit('/');
     cy.wait([
@@ -542,44 +579,11 @@ describe('Regression Tests', () => {
     cy.intercept(
       {
         method: 'GET',
-        url: '/nodes',
-      },
-      nodeOptions
-    ).as('getNodes');
-
-    cy.intercept(
-      {
-        method: 'GET',
-        url: '/diagnoses',
-      },
-      diagnosisOptions
-    ).as('getDiagnosisOptions');
-
-    cy.intercept(
-      {
-        method: 'GET',
-        url: '/assessments',
-      },
-      assessmentToolOptions
-    ).as('getAssessmentToolOptions');
-
-    cy.intercept(
-      {
-        method: 'GET',
-        url: '/pipelines',
-      },
-      pipelineOptions
-    ).as('getPipelineOptions');
-
-    cy.intercept(
-      {
-        method: 'GET',
         url: '/imaging-modalities',
       },
-      (req) => {
-        req.on('response', (res) => {
-          res.setDelay(3500);
-        });
+      {
+        body: imagingModalityOptions,
+        delay: 3500,
       }
     ).as('delayedImagingModalities');
 
@@ -657,6 +661,20 @@ describe('Partially successful API query requests', () => {
       pipelineOptions
     ).as('getPipelineOptions');
 
+    cy.intercept(
+      {
+        method: 'GET',
+        url: '/imaging-modalities',
+      },
+      imagingModalityOptions
+    ).as('getImagingModalityOptions');
+    cy.intercept(
+      {
+        method: 'GET',
+        url: 'pipelines/np:fmriprep/versions',
+      },
+      pipelineVersionOptions
+    ).as('getPipelineVersionsOptions');
     cy.visit('/');
     cy.wait([
       '@getNodes',
@@ -720,6 +738,20 @@ describe('Failed API query requests', () => {
       pipelineOptions
     ).as('getPipelineOptions');
 
+    cy.intercept(
+      {
+        method: 'GET',
+        url: '/imaging-modalities',
+      },
+      imagingModalityOptions
+    ).as('getImagingModalityOptions');
+    cy.intercept(
+      {
+        method: 'GET',
+        url: 'pipelines/np:fmriprep/versions',
+      },
+      pipelineVersionOptions
+    ).as('getPipelineVersionsOptions');
     cy.visit('/');
     cy.wait([
       '@getNodes',
