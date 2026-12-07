@@ -16,6 +16,11 @@
     "test:component": "cypress run --component",
     "test:e2e": "cypress run --e2e"
   },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
+  },
   "dependencies": {
     "@auth0/auth0-react": "^2.31.0",
     "@emotion/react": "^11.14.0",
@@ -24,7 +29,7 @@
     "@mui/icons-material": "^7.3.11",
     "@mui/material": "^7.3.7",
     "axios": "^1.22.0",
-    "glob": "^13.0.7",
+    "glob": "^15.0.0",
     "jwt-decode": "^4.0.0",
     "notistack": "^3.0.2",
     "react": "^18.2.0",
