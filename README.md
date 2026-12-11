@@ -5,7 +5,7 @@
 [![Main branch checks status](https://img.shields.io/github/check-runs/neurobagel/query-tool/main?style=flat-square&logo=github)](https://github.com/neurobagel/query-tool/actions?query=branch:main)
 [![e2e tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/query-tool/e2e-test.yaml?branch=main&style=flat-square&logo=github&label=e2e%20tests&link=https%3A%2F%2Fgithub.com%2Fneurobagel%2Fquery-tool%2Factions%2Fworkflows%2Fe2e-test.yaml)](https://github.com/neurobagel/query-tool/actions/workflows/e2e-test.yaml)
 [![Component tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/query-tool/component-test.yaml?branch=main&style=flat-square&logo=github&label=component%20tests&link=https%3A%2F%2Fgithub.com%2Fneurobagel%2Fquery-tool%2Factions%2Fworkflows%2Fcomponent-test.yaml)](https://github.com/neurobagel/query-tool/actions/workflows/component-test.yaml)
-[![Node version](https://img.shields.io/badge/node-20.9-green?style=flat-square&logo=nodedotjs)](https://nodejs.org/en)
+[![Node version](https://img.shields.io/badge/node-26-green?style=flat-square&logo=nodedotjs)](https://nodejs.org/en)
 [![License](https://img.shields.io/github/license/neurobagel/query-tool?style=flat-square&color=purple&link=LICENSE)](LICENSE)
 [![Docker Image Version (tag)](https://img.shields.io/docker/v/neurobagel/query_tool/latest?style=flat-square&logo=docker&link=https%3A%2F%2Fhub.docker.com%2Fr%2Fneurobagel%2Fquery_tool%2Ftags)](https://hub.docker.com/r/neurobagel/query_tool/tags)
 [![Docker Pulls](https://img.shields.io/docker/pulls/neurobagel/query_tool?style=flat-square&logo=docker&link=https%3A%2F%2Fhub.docker.com%2Fr%2Fneurobagel%2Fquery_tool%2Ftags)](https://hub.docker.com/r/neurobagel/query_tool/tags)
@@ -137,6 +137,7 @@ docker run -p 8000:5173 --env-file=.env neurobagel/query_tool:latest
 
 To install the query tool directly, you'll need [node package manager (npm)](https://www.npmjs.com/) and [Node.js](https://nodejs.org/en/).
 You can find the instructions on installing npm and node in the official [documentation](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
+Use Node.js 26, as specified in the `.nvmrc` in this directory.
 
 Once you have npm and node installed, you'll need to install the dependencies outlined in the package.json file.
 You can do so by running the following command:
