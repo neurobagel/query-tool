@@ -5,7 +5,6 @@ import jsxA11yPlugin from 'eslint-plugin-jsx-a11y';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
-import tsdocPlugin from 'eslint-plugin-tsdoc';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -26,7 +25,6 @@ export default tseslint.config(
       react: reactPlugin,
       'react-hooks': reactHooksPlugin,
       'react-refresh': reactRefreshPlugin,
-      tsdoc: tsdocPlugin,
     },
     languageOptions: {
       parserOptions: {
@@ -43,7 +41,6 @@ export default tseslint.config(
       ...reactHooksPlugin.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       'react/react-in-jsx-scope': 'off',
-      'tsdoc/syntax': 'warn',
       /* 
       @typescript-eslint/no-unused-vars is turned off since eslint wasn't picking up on using `_` for unused variables
       which is the solution that we've been using for it.
