@@ -644,6 +644,12 @@ function App() {
         setNotifications={setNotifications}
       />
       <NodeAdmonition
+        nodes={dismissedNodeAdmonitions.includes('HolidayNotice') ? [] : ['HolidayNotice']}
+        onDismiss={(nodeName) => {
+          setDismissedNodeAdmonitions((prev) => [...prev, nodeName]);
+        }}
+      />
+      <NodeAdmonition
         nodes={admonitionNodes}
         onDismiss={(nodeName) => {
           setDismissedNodeAdmonitions((prev) => [...prev, nodeName]);

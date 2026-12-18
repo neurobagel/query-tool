@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Tabs, Tab, Box, IconButton } from '@mui/material';
+import { Alert, AlertColor, Tabs, Tab, Box, IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 
 export type NodeAdmonitionProps = {
@@ -10,9 +10,32 @@ export type NodeAdmonitionProps = {
 type AdmonitionConfig = {
   text: React.ReactNode;
   dataCy?: string;
+  severity?: AlertColor;
 };
 
 const ADMONITION_CONFIGS: { [nodeName: string]: AdmonitionConfig } = {
+  // Site-wide notice, not tied to a node. TODO: Remove after January 5, 2027.
+  HolidayNotice: {
+    dataCy: 'holiday-notice-alert',
+    severity: 'warning',
+    text: (
+      <>
+        <strong>Holiday service notice:</strong> Some of Neurobagel&apos;s public services are
+        hosted on the Arbutus cloud, which has holiday access restrictions from December 23, 2026 to
+        January 5, 2027. As a result, some services may be temporarily unavailable (e.g., certain
+        query portals may be inaccessible, or federated queries may return incomplete results). For
+        real-time updates, see the&nbsp;
+        <a
+          href="https://status.alliancecan.ca/view_incident?incident=1823"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Arbutus status page
+        </a>
+        . We apologize for any inconvenience.
+      </>
+    ),
+  },
   OpenNeuro: {
     dataCy: 'openneuro-alert',
     text: (
@@ -52,7 +75,11 @@ function NodeAdmonition({ nodes, onDismiss }: NodeAdmonitionProps) {
 
     return (
       <>
-        <Alert data-cy={config.dataCy} severity="info" onClose={() => onDismiss(nodeName)}>
+        <Alert
+          data-cy={config.dataCy}
+          severity={config.severity ?? 'info'}
+          onClose={() => onDismiss(nodeName)}
+        >
           {config.text}
         </Alert>
         <br />
